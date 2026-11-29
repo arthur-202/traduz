@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Traduza livros em PDF para português e leia no navegador.">
+  <title>Traduz · Livros em português</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#nova-traducao">Ir para a nova tradução</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/" aria-label="Traduz, início"><span class="brand-icon" aria-hidden="true"></span>traduz<span class="brand-dot">.</span></a>
+      <nav aria-label="Navegação principal"><a href="#nova-traducao">Nova tradução</a><a href="#biblioteca">Biblioteca</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="new-book" id="nova-traducao" aria-labelledby="intro-title">
+      <div class="intro">
+        <h1 id="intro-title">Seu próximo livro,<br><em>em português.</em></h1>
+        <p>Traduza um livro em PDF e continue a leitura no navegador. O livro traduzido fica na sua biblioteca e pode ser baixado em HTML.</p>
+      </div>
+
+      <div class="upload-card">
+        <h2>Nova tradução</h2>
+        <form id="upload-form">
+          <label class="drop-zone" id="drop-zone">
+            <input class="visually-hidden" id="file" name="file" type="file" accept=".pdf,application/pdf" aria-describedby="file-limit">
+            <span class="upload-icon" aria-hidden="true"></span>
+            <span class="file-name" id="file-name">Escolher um PDF</span>
+            <span class="file-hint" id="file-hint">ou arraste o arquivo para cá</span>
+            <small id="file-limit">Arquivo PDF · até 50 MB</small>
+          </label>
+          <label class="field-label" for="source">Idioma de origem</label>
+          <div class="select-wrap">
+            <select id="source" name="source">
+              <option value="auto">Detectar automaticamente</option>
+              <option value="pt">Português</option>
+            </select>
+          </div>
+          <div class="engine-note" id="engine-note" hidden>
+            <span>Motor de tradução indisponível.</span> <button type="button" id="check-engine">Verificar conexão</button>
+          </div>
+          <button class="primary" type="submit" id="upload-button" disabled>Traduzir para português</button>
+          <p class="form-message" id="form-message" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="library" id="biblioteca" aria-labelledby="library-title">
+      <div class="library-heading">
+        <h2 id="library-title">Biblioteca</h2>
+        <div class="library-actions">
+          <p id="book-count" hidden></p>
+          <button class="action danger" type="button" id="clear-library" hidden>Apagar tudo</button>
+        </div>
+      </div>
+      <p class="visually-hidden" id="library-announcement" role="status"></p>
+      <p class="library-feedback" id="library-feedback" role="status" hidden></p>
+      <div class="empty-library" id="empty-library">
+        <span class="book-icon" aria-hidden="true"></span>
+        <p id="library-message">Carregando biblioteca…</p>
+      </div>
+      <ul class="book-list" id="book-list" hidden></ul>
+    </section>
+  </main>
+
+  <dialog id="clear-dialog" aria-labelledby="clear-title" aria-describedby="clear-description">
+    <h2 id="clear-title">Apagar toda a biblioteca?</h2>
+    <p id="clear-description">Os PDFs originais, os HTMLs e o progresso das traduções serão apagados deste aplicativo. A ação também cancela os livros na fila e em andamento e é definitiva.</p>
+    <div class="dialog-actions">
+      <button class="action" type="button" id="cancel-clear" autofocus>Cancelar</button>
+      <button class="action danger solid" type="button" id="confirm-clear">Apagar tudo</button>
+    </div>
+  </dialog>
+</body>
+</html>

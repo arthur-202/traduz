@@ -1,0 +1,3 @@
+libretranslate==1.9.6
+# Compatibilidade com a versão de Requests usada pelo LibreTranslate 1.9.6.
+chardet>=3.0.2,<6
